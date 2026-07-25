@@ -1,3 +1,4 @@
+from modules.lan_scanner import scan_connected_devices
 from modules.device_management import device_management
 from modules.email_analyzer import email_analyzer
 from modules.ssl_audit import ssl_audit
@@ -65,7 +66,7 @@ def local_ip():
     print("\nLocal IP:", get_local_ip())
 
 while True:
-    os.system("clear")
+   # os.system("clear")
     banner()
 
     table = Table(title="[bold magenta]Menu[/bold magenta]",
@@ -87,7 +88,7 @@ while True:
     table.add_row("6",  "Nmap Scanner",        "13", "Local Network Report")
     table.add_row("7",  "Ping Test",           "14", "Target Host Analysis")
     table.add_row("15", "SSL Deep Audit",      "16", "Device Management" )
-    table.add_row("17", "Email Analyzer", "", "")
+    table.add_row("17", "Email Analyzer",      "18", "LAN Device Explorer")
     table.add_row("0",  "Exit",                "",   "")
 
     console.print(table)
@@ -179,9 +180,37 @@ while True:
     elif choice == "17":
 
          email_analyzer()
+
+    elif choice == "18":
+
+      while True:
+
+         print("\n===== LAN DEVICE EXPLORER =====\n")
+
+         print("1 Scan Connected Devices")
+         print("2 Live Monitor")
+         print("3 Device Dashboard")
+         print("4 Saved Devices")
+         print("5 Scan History")
+         print("6 Export Report")
+         print("0 Back")
+
+         ch = input("\nChoice: ")
+
+         if ch == "1":
+
+             scan_connected_devices()
+
+         elif ch == "0":
+
+             break
+
+         else:
+
+             print("Coming Soon...")
     elif choice == "0":
-        break
+       break
     else:
-        console.print("[red]Invalid Option[/red]")
+       console.print("[red]Invalid Option[/red]")
 
     input("\nPress Enter...")
